@@ -1,10 +1,3 @@
-<!-- BEFORE PUBLISHING (delete this block):
-1. Confirm which trajectory file trained final_model.pth. Its config says max_timestep = 1000, which means the longest
-   training trajectory was <= 900 steps, but the 42k files in TRAINING_TRAJECTORIES contain episodes up to 1001 steps.
-   Either point to the right file, or retrain with `python train.py --data <42k file>` and re-run evaluate.py.
-2. Fill in the Acknowledgements placeholders.
-3. Upload final_model.pth (and, if you can, the dataset) as Release assets.
--->
 # Reward-Conditioned Decision Transformer on Mixed-Quality Offline Data
 
 A GPT-style **Decision Transformer** trained **offline** on **42,000 LunarLander-v3 trajectories of mixed quality**. The trajectories come from four behaviour policies and span returns from −293 to +328, with exactly 6,000 trajectories in each of seven return bands. At test time the policy is prompted with a **target return**.
@@ -12,16 +5,6 @@ A GPT-style **Decision Transformer** trained **offline** on **42,000 LunarLander
 The question this repo studies: **does the agent's behaviour follow the return you ask for?**
 
 ![target vs achieved return](results/target_vs_achieved.png)
-
----
-
-## Why this version exists
-
-My first Decision Transformer ([Lunar_Lander_DT](https://github.com/SyedNaveedM/Lunar_Lander_DT)) was trained only on near-expert trajectories (return ≥ 250) from a single PPO policy. It landed reliably, but it **ignored the target return completely**. Asked for 0, 100, 200 or 300, it scored about 289 every time (orange line above). With only one behaviour in the data, the model reduced to behaviour cloning, and the return token carried no information.
-
-This version changes the data and the model:
-- The dataset covers the full range of returns, from crashing (−300) to expert (+300).
-- The model is closer to the original Decision Transformer: learned timestep embeddings, a loss on every position, pre-norm GPT blocks, and undiscounted returns-to-go fed through a plain linear embedding.
 
 ---
 
@@ -126,6 +109,6 @@ The trained checkpoint (`final_model.pth`, 20 MB) is attached to the GitHub Rele
 
 ## Acknowledgements
 
-Built in the Stochastic Control Lab, IIIT Bangalore (summer 2025), under the supervision of [[supervisor name]]. [[Credit lab-mates who contributed to the behaviour policies, the FlatLander environment or data collection, if applicable.]]
+Built in the Stochastic Control Lab, IIIT Bangalore (summer 2025), under the supervision of Prof. Raghuram Bharadwaj. 
 
-Reference: L. Chen et al., *Decision Transformer: Reinforcement Learning via Sequence Modeling*, NeurIPS 2021.
+Credit (teammates in the project) : IbrahimMI124, saheemReshi and AbhirathA
