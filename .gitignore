@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# large artifacts: publish checkpoints/datasets as GitHub Release assets, not in git
+*.pkl
+*.pth
+*.zip
+checkpoints/
+data/
